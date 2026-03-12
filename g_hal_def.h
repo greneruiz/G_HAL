@@ -3,7 +3,7 @@
  *  File Name: g_hal_def.h
  *  Type     : C header file
  *  Purpose  : Hardware Abstraction Layer
- *  Version  : 1.0
+ *  Version  : 1.2
  * ===================================================================
  *  Description
  *		* Definitions file for my custom HAL
@@ -13,6 +13,11 @@
  *  Revision History
  *  Version/Date : V1.0 / 2025-Dec-20 / G.RUIZ
  * 		* Initial release
+ *	Version/Date : v1.1 / 2026-Feb-12 / G.RUIZ
+ *		* Added NULL definition
+ *		* Added G_HAL_HandleType typedef
+ *	Version/Date : v1.2 / 2026-Feb-24 / G.RUIZ
+ *		* Added G_HAL_InterruptPriority type enumeration
  * ===================================================================
  */
 
@@ -21,6 +26,15 @@
 #define __G_HAL_DEF_H__
 
 #include <stdint.h>
+
+
+#ifndef NULL
+	#ifdef __cplusplus
+		#define NULL	( 0	)
+	#else
+		#define NULL	( (void*) 0	)
+	#endif
+#endif
 
 
 /**
@@ -50,6 +64,32 @@ typedef enum
 } ReturnType;
 
 
+/**
+ * Priority definitions (general-purpose).
+ * If using for interrupts: For MCU's, lower number = higher priority
+ * If using for FreeRTOS: lower number = lower priority
+ */
+ typedef enum
+{
+	G_HAL_PRIORITY_LOW,
+	G_HAL_PRIORITY_MEDIUM,
+	G_HAL_PRIORITY_HIGH,
+	G_HAL_PRIORITY_VERY_HIGH
+} G_HAL_Priority;
+
+
+/**
+ * TypeDef for all available G_HAL Handlers
+ */
+typedef enum
+{
+	G_HAL_I2C,
+	G_HAL_SPI,
+	G_HAL_USART,
+	G_HAL_IWDG,
+	G_HAL_SDIO,
+	G_HAL_ADC
+} G_HAL_HandleType;
 
 
 

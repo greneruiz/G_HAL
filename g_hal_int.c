@@ -21,12 +21,12 @@
 #include "g_hal_def.h"
 #include "cmsis_gcc.h"
 
-void g_hal_enable_cortex_irq( void )
+void G_HAL_Enable_Cortex_IRQ( void )
 {
 	__enable_irq();
 }
 
-void g_hal_disable_cortex_irq( void )
+void G_HAL_Disable_Cortex_IRQ( void )
 {
 	__disable_irq();
 }

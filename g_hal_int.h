@@ -25,8 +25,8 @@
 
 
 
-extern void g_hal_enable_cortex_irq( void );
-extern void g_hal_disable_cortex_irq( void );
+extern void G_HAL_Enable_Cortex_IRQ( void );
+extern void G_HAL_Disable_Cortex_IRQ( void );
 
 
 
