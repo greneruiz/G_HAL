@@ -3,7 +3,7 @@
  *  File Name: g_hal_def.h
  *  Type     : C header file
  *  Purpose  : Hardware Abstraction Layer
- *  Version  : 1.2
+ *  Version  : 1.3
  * ===================================================================
  *  Description
  *		* Definitions file for my custom HAL
@@ -18,6 +18,8 @@
  *		* Added G_HAL_HandleType typedef
  *	Version/Date : v1.2 / 2026-Feb-24 / G.RUIZ
  *		* Added G_HAL_InterruptPriority type enumeration
+ *	Version/Date : v1.3 / 2026-Mar-14 / G.RUIZ
+ *		* Added NVIC priority list
  * ===================================================================
  */
 
@@ -90,6 +92,17 @@ typedef enum
 	G_HAL_SDIO,
 	G_HAL_ADC
 } G_HAL_HandleType;
+
+
+/**
+ * ===================================================================
+ * @brief	NVIC definitions
+ * ===================================================================
+ */
+
+#define G_HAL_CONST_NVIC_PRIORITY_I2C_EVENT 1
+#define G_HAL_CONST_NVIC_PRIORITY_I2C_ERROR 1
+#define G_HAL_CONST_NVIC_PRIORITY_DMA_EVENT 1
 
 
 

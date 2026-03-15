@@ -3,7 +3,7 @@
  *  File Name: g_hal_i2c.c
  *  Type     : C source file
  *  Purpose  : Hardware Abstraction Layer
- *  Version  : 1.3
+ *  Version  : 1.4
  * ===================================================================
  *  Description
  *		* Hardware abstraction layer for I2C communication.
@@ -28,6 +28,10 @@
  *		* Implemented sequential mode, both blocking and non-blocking 
  *		* Added DMA function pointers to G_HAL_I2C_Handle
  *		* Added I2C_Mode member to I2C_Setup
+ * Version/Date : v1.4 / 2026-Mar-15 / G.RUIZ
+ * 		* Deprecated NVIC functions:
+ * 			G_HAL_I2C_Enable_NVIC()
+ * 			G_HAL_I2C_Disable_NVIC()
  * ===================================================================
  */
 
@@ -306,19 +310,6 @@ ReturnType G_HAL_I2C_Assign_DMA( G_HAL_I2C_Handle * i2cHandle, G_HAL_DMA_Handle 
 	{
 		STM32_I2C_ErrorIRQ_FSM( i2cHandle );
 	}
-
-	ReturnType G_HAL_I2C_Enable_NVIC( G_HAL_I2C_Handle * i2cHandle, uint32_t event_priority, uint32_t error_priority )
-	{
-		stm32_i2c_disable_nvic( i2cHandle );
-		stm32_i2c_set_nvic_priority( i2cHandle, event_priority, error_priority );
-		return stm32_i2c_enable_nvic( i2cHandle );
-	}
-
-	void G_HAL_I2C_Disable_NVIC( G_HAL_I2C_Handle * i2cHandle )
-	{
-		stm32_i2c_disable_nvic( i2cHandle );
-	}
-
 
 #elif defined( SAMD21 )
 	/// TODO:

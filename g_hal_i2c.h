@@ -3,7 +3,7 @@
  *  File Name: g_hal_i2c.h
  *  Type     : C header file
  *  Purpose  : Hardware Abstraction Layer
- *  Version  : 1.3
+ *  Version  : 1.4
  * ===================================================================
  *  Description
  *		* Hardware abstraction layer for I2C communication.
@@ -38,6 +38,10 @@
  *		* Replaced STM32_I2C_ERROR_IRQ() with
 			G_HAL_DEFINE_I2C_ERROR_IRQ()
 		* Added section headers
+ * Version/Date : v1.4 / 2026-Mar-15 / G.RUIZ
+ * 		* Deprecated NVIC functions:
+ * 			G_HAL_I2C_Enable_NVIC()
+ * 			G_HAL_I2C_Disable_NVIC()
  * ===================================================================
  */
 
@@ -225,33 +229,6 @@ struct G_HAL_I2C_Handle
  */
 ReturnType G_HAL_InitializeI2CHandle( G_HAL_I2C_Handle * i2cHandle, I2C_Channel channel, I2C_Speed i2c_speed );
 
-
-
-/**
- * ===================================================================
- * @brief	NVIC-related functions
- * ===================================================================
- */
-
-/**
- * @brief	Enables the Cortex-M Nested Vector Interrupt Control (NVIC) for I2C events & errors
- *			This disables the I2C NVIC, sets the priorities, then enables the NVIC.
- * @param	i2cHandle	G_HAL_I2C_Handle defined in g_hal_i2c.h
- * @param	event_priority event interrupt priority (0-15)
- * @param	error_priority error interrupt priority (0-15)
- * @return	0x00 (FAIL)
- * @return	0x01 (PASS)
- * 
- */
-ReturnType G_HAL_I2C_Enable_NVIC( G_HAL_I2C_Handle * i2cHandle, uint32_t event_priority, uint32_t error_priority );
-
-
-/**
- * @brief	Disables the Cortex Nested Vector Interrupt Control (NVIC) for I2C events & errors
- * @param	i2cHandle	G_HAL_I2C_Handle defined in g_hal_i2c.h
- * 
- */
-void G_HAL_I2C_Disable_NVIC( G_HAL_I2C_Handle * i2cHandle );
 
 
 

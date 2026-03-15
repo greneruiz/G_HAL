@@ -3,7 +3,7 @@
  *  File Name: g_hal_dma.c
  *  Type     : C source file
  *  Purpose  : Hardware Abstraction Layer
- *  Version  : 1.0
+ *  Version  : 1.2
  * ===================================================================
  *  Description
  * 		* Hardware abstraction layer for DMA.
@@ -19,8 +19,12 @@
  * 			the MCU drivers underneath.
  * ===================================================================
  *  Revision History
- *  Version/Date : V1.0 / 2025-Dec-20 / G.RUIZ
+ *  Version/Date : V1.0 / 2026-Dec-20 / G.RUIZ
  * 		* Initial release
+ *  Version/Date : v1.2 / 2026-Mar-15 / G.RUIZ
+ * 		* Deprecated NVIC functions:
+ * 			G_HAL_DMA_Enable_NVIC()
+ * 			G_HAL_DMA_Disable_NVIC()
  * ===================================================================
  */
 
@@ -172,32 +176,6 @@ struct G_HAL_DMA_Handle
  * 
  */
 ReturnType G_HAL_InitializeDMAHandle( G_HAL_DMA_Handle * dmaHandle, uint8_t dmaIndex );
-
-
-
-/**
- * ===================================================================
- * @brief	NVIC-related functions
- * ===================================================================
- */
-
-/**
- * @brief	Enables the Cortex-M Nested Vector Interrupt Control (NVIC) for DMA events
- * @param	dmaHandle	Pointer to the G_HAL_DMA_Handle
- * @param	event_priority event interrupt priority (0 = highest priority, 15 = lowest priority)
- * @return	0x00 (FAIL)
- * @return	0x01 (PASS)
- * 
- */
-ReturnType G_HAL_DMA_Enable_NVIC( G_HAL_DMA_Handle * dmaHandle, uint32_t event_priority );
-
-
-/**
- * @brief	Disables the Cortex Nested Vector Interrupt Control (NVIC) for DMA events
- * @param	dmaHandle	Pointer to the G_HAL_DMA_Handle
- * 
- */
-void G_HAL_DMA_Disable_NVIC( G_HAL_DMA_Handle * dmaHandle );
 
 
 

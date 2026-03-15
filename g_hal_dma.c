@@ -3,7 +3,7 @@
  *  File Name: g_hal_dma.c
  *  Type     : C source file
  *  Purpose  : Hardware Abstraction Layer
- *  Version  : 1.0
+ *  Version  : 1.2
  * ===================================================================
  *  Description
  * 		* Hardware abstraction layer for DMA.
@@ -24,6 +24,10 @@
  *	Version/Date : v1.1 / 2026-Feb-24 / G.RUIZ
  *		* At g_hal_dma_start(): changed source and destination
  *			arguments into uint32_t pointers
+ *  Version/Date : v1.2 / 2026-Mar-15 / G.RUIZ
+ * 		* Deprecated NVIC functions:
+ * 			G_HAL_DMA_Enable_NVIC()
+ * 			G_HAL_DMA_Disable_NVIC()
  * ===================================================================
  */
 
@@ -113,16 +117,6 @@ ReturnType G_HAL_InitializeDMAHandle( G_HAL_DMA_Handle * dmaHandle, uint8_t dmaI
 		STM32_DMA_EventIRQ_FSM( dmaHandle );
 	}
 
-	ReturnType G_HAL_DMA_Enable_NVIC( G_HAL_DMA_Handle * dmaHandle, uint32_t event_priority )
-	{
-		return stm32_dma_enable_nvic( dmaHandle, event_priority );
-	}
-
-	void G_HAL_DMA_Disable_NVIC( G_HAL_DMA_Handle * dmaHandle )
-	{
-		stm32_dma_disable_nvic( dmaHandle );
-	}
-
 	void g_hal_dma_disarm( G_HAL_DMA_Handle * dmaHandle )
 	{
 		stm32_dma_disarm( dmaHandle );
@@ -164,7 +158,7 @@ ReturnType G_HAL_DMA_RegisterUserCallbackFn( G_HAL_DMA_Handle * dmaHandle, G_HAL
 	{
 		switch( callbackID )
 		{
-			case G_HAL_DMA_TRANSFER_DONE:		dmaHandle->transfer_done_callback			= callbackFunction; break;
+			case G_HAL_DMA_TRANSFER_DONE:		dmaHandle->transfer_done_callback	= callbackFunction; break;
 //			case G_HAL_DMA_TX_HALF_DONE_CB_ID:	dmaHandle->tx_half_done_callback	= callbackFunction; break;
 //			case G_HAL_DMA_ABORT_CB_ID:			dmaHandle->abort_callback			= callbackFunction; break;
 			case G_HAL_DMA_ERROR_CB_ID:			dmaHandle->error_callback			= callbackFunction; break;
