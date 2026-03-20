@@ -3,7 +3,7 @@
  *  File Name: g_hal_i2c.h
  *  Type     : C header file
  *  Purpose  : Hardware Abstraction Layer
- *  Version  : 1.4
+ *  Version  : 1.5
  * ===================================================================
  *  Description
  *		* Hardware abstraction layer for I2C communication.
@@ -42,6 +42,10 @@
  * 		* Deprecated NVIC functions:
  * 			G_HAL_I2C_Enable_NVIC()
  * 			G_HAL_I2C_Disable_NVIC()
+ * Version/Date : v1.5 / 2026-Mar-20 / G.RUIZ
+ * 		* Updated the #defines for dynamically naming IRQ functions:
+ * 		G_HAL_DEFINE_I2C_EVENT_IRQ()
+ * 		G_HAL_DEFINE_I2C_ERROR_IRQ()
  * ===================================================================
  */
 
@@ -253,33 +257,18 @@ void G_HAL_I2C_Error_IRQ( G_HAL_I2C_Handle * i2cHandle );
  * 
  */
 #if defined( STM32 )
-	#define G_HAL_DEFINE_I2C_EVENT_IRQ( handle )			\
-		void __attribute__((used)) I2C1_EV_Handler( void )	\
-		{													\
-			G_HAL_I2C_Event_IRQ( &handle );					\
-		}													\
-		void __attribute__((used)) I2C2_EV_Handler( void )	\
-		{													\
-			G_HAL_I2C_Event_IRQ( &handle );					\
-		}													\
-		void __attribute__((used)) I2C3_EV_Handler( void )	\
-		{													\
-			G_HAL_I2C_Event_IRQ( &handle );					\
+	#define G_HAL_DEFINE_I2C_EVENT_IRQ( handle, channel )				\
+		void __attribute__((used)) I2C##channel##_EV_Handler( void )	\
+		{																\
+			G_HAL_I2C_Event_IRQ( &handle );								\
 		}
-		
-	#define G_HAL_DEFINE_I2C_ERROR_IRQ( handle )			\
-		void __attribute__((used)) I2C1_ER_Handler( void )	\
-		{													\
-			G_HAL_I2C_Error_IRQ( &handle );					\
-		}													\
-		void __attribute__((used)) I2C2_ER_Handler( void )	\
-		{													\
-			G_HAL_I2C_Error_IRQ( &handle );					\
-		}													\
-		void __attribute__((used)) I2C3_ER_Handler( void )	\
-		{													\
-			G_HAL_I2C_Error_IRQ( &handle );					\
+
+	#define G_HAL_DEFINE_I2C_ERROR_IRQ( handle, channel )				\
+		void __attribute__((used)) I2C##channel##_ER_Handler( void )	\
+		{																\
+			G_HAL_I2C_Error_IRQ( &handle );								\
 		}
+
 //#elif defined( SAMD21 )
 //	/// TODO
 //#elif defined( ESP32 )

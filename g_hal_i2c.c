@@ -3,7 +3,7 @@
  *  File Name: g_hal_i2c.c
  *  Type     : C source file
  *  Purpose  : Hardware Abstraction Layer
- *  Version  : 1.4
+ *  Version  : 1.5
  * ===================================================================
  *  Description
  *		* Hardware abstraction layer for I2C communication.
@@ -32,6 +32,8 @@
  * 		* Deprecated NVIC functions:
  * 			G_HAL_I2C_Enable_NVIC()
  * 			G_HAL_I2C_Disable_NVIC()
+ * Version/Date : v1.5 / 2026-Mar-20 / G.RUIZ
+ * 		* Finalized I2C DMA funcions
  * ===================================================================
  */
 
@@ -285,6 +287,8 @@ ReturnType G_HAL_I2C_Assign_DMA( G_HAL_I2C_Handle * i2cHandle, G_HAL_DMA_Handle 
 		i2cHandle->txSize = size;
 		i2cHandle->rxSize = 0U;
 		i2cHandle->txBuffer = data;
+		i2cHandle->restartMode = I2C_RESTART_DISABLED;
+		i2cHandle->setup.xCounter = 0U;
 		stm32_i2c_begin_dma( i2cHandle, priority );
 	}
 
@@ -293,6 +297,8 @@ ReturnType G_HAL_I2C_Assign_DMA( G_HAL_I2C_Handle * i2cHandle, G_HAL_DMA_Handle 
 		i2cHandle->rxSize = size;
 		i2cHandle->txSize = 0U;
 		i2cHandle->rxBuffer = data;
+		i2cHandle->restartMode = I2C_RESTART_DISABLED;
+		i2cHandle->setup.xCounter = 0U;
 		stm32_i2c_begin_dma( i2cHandle, priority );
 	}
 

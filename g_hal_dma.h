@@ -3,7 +3,7 @@
  *  File Name: g_hal_dma.c
  *  Type     : C source file
  *  Purpose  : Hardware Abstraction Layer
- *  Version  : 1.2
+ *  Version  : 1.3
  * ===================================================================
  *  Description
  * 		* Hardware abstraction layer for DMA.
@@ -25,6 +25,9 @@
  * 		* Deprecated NVIC functions:
  * 			G_HAL_DMA_Enable_NVIC()
  * 			G_HAL_DMA_Disable_NVIC()
+ * Version/Date : v1.3 / 2026-Mar-20 / G.RUIZ
+ * 		* Updated the #define for dynamically naming IRQ functions:
+ * 		G_HAL_DEFINE_DMA_EVENT_IRQ()
  * ===================================================================
  */
 
@@ -199,71 +202,12 @@ void G_HAL_DMA_Event_IRQ( G_HAL_DMA_Handle * dmaHandle );
  * 
  */
 #if defined( STM32 )
-	#define G_HAL_DEFINE_DMA_EVENT_IRQ( handle )				\
-		void __attribute__((used)) DMA1_Stream0_Handler( void )	\
-		{														\
-			G_HAL_DMA_Event_IRQ( &handle );						\
-		}														\
-		void __attribute__((used)) DMA1_Stream1_Handler( void )	\
-		{														\
-			G_HAL_DMA_Event_IRQ( &handle );						\
-		}														\
-		void __attribute__((used)) DMA1_Stream2_Handler( void )	\
-		{														\
-			G_HAL_DMA_Event_IRQ( &handle );						\
-		}														\
-		void __attribute__((used)) DMA1_Stream3_Handler( void )	\
-		{														\
-			G_HAL_DMA_Event_IRQ( &handle );						\
-		}														\
-		void __attribute__((used)) DMA1_Stream4_Handler( void )	\
-		{														\
-			G_HAL_DMA_Event_IRQ( &handle );						\
-		}														\
-		void __attribute__((used)) DMA1_Stream5_Handler( void )	\
-		{														\
-			G_HAL_DMA_Event_IRQ( &handle );						\
-		}														\
-		void __attribute__((used)) DMA1_Stream6_Handler( void )	\
-		{														\
-			G_HAL_DMA_Event_IRQ( &handle );						\
-		}														\
-		void __attribute__((used)) DMA1_Stream7_Handler( void )	\
-		{														\
-			G_HAL_DMA_Event_IRQ( &handle );						\
-		}														\
-		void __attribute__((used)) DMA2_Stream0_Handler( void )	\
-		{														\
-			G_HAL_DMA_Event_IRQ( &handle );						\
-		}														\
-		void __attribute__((used)) DMA2_Stream1_Handler( void )	\
-		{														\
-			G_HAL_DMA_Event_IRQ( &handle );						\
-		}														\
-		void __attribute__((used)) DMA2_Stream2_Handler( void )	\
-		{														\
-			G_HAL_DMA_Event_IRQ( &handle );						\
-		}														\
-		void __attribute__((used)) DMA2_Stream3_Handler( void )	\
-		{														\
-			G_HAL_DMA_Event_IRQ( &handle );						\
-		}														\
-		void __attribute__((used)) DMA2_Stream4_Handler( void )	\
-		{														\
-			G_HAL_DMA_Event_IRQ( &handle );						\
-		}														\
-		void __attribute__((used)) DMA2_Stream5_Handler( void )	\
-		{														\
-			G_HAL_DMA_Event_IRQ( &handle );						\
-		}														\
-		void __attribute__((used)) DMA2_Stream6_Handler( void )	\
-		{														\
-			G_HAL_DMA_Event_IRQ( &handle );						\
-		}														\
-		void __attribute__((used)) DMA2_Stream7_Handler( void )	\
-		{														\
-			G_HAL_DMA_Event_IRQ( &handle );						\
+	#define G_HAL_DEFINE_DMA_EVENT_IRQ( handle, dmaInstance, dmaStream )					\
+		void __attribute__((used)) DMA##dmaInstance##_Stream##dmaStream##_Handler( void )	\
+		{																					\
+			G_HAL_DMA_Event_IRQ( &handle );													\
 		}
+
 
 //#elif defined( SAMD21 )
 //	/// TODO
